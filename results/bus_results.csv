@@ -1,0 +1,25 @@
+scenario,bus,parent,voltage_pu,current_a,loading_pct,voltage_flag,thermal_flag
+Base load,B1,source,0.988369,111.671,50.76,False,False
+Base load,B2,B1,0.975198,97.58,54.211,False,False
+Base load,B3,B2,0.966969,47.112,39.26,False,False
+Base load,B4,B3,0.961323,25.594,25.594,False,False
+Base load,B5,B2,0.970304,32.576,32.576,False,False
+Base load,B6,B5,0.967499,15.291,16.99,False,False
+Peak load,B1,source,0.981009,182.233,82.833,False,False
+Peak load,B2,B1,0.959472,159.517,88.621,False,False
+Peak load,B3,B2,0.945984,77.219,64.349,True,False
+Peak load,B4,B3,0.936711,42.026,42.026,True,False
+Peak load,B5,B2,0.95148,53.201,53.201,False,False
+Peak load,B6,B5,0.946894,24.998,27.776,True,False
+Peak + PV,B1,source,0.985446,137.656,62.571,False,False
+Peak + PV,B2,B1,0.969677,115.187,63.993,False,False
+Peak + PV,B3,B2,0.960879,49.589,41.324,False,False
+Peak + PV,B4,B3,0.95745,16.955,16.955,False,False
+Peak + PV,B5,B2,0.964023,37.088,37.088,False,False
+Peak + PV,B6,B5,0.9622,10.528,11.698,False,False
+Light load + PV,B1,source,0.999441,15.719,7.145,False,False
+Light load + PV,B2,B1,0.999518,15.797,8.776,False,False
+Light load + PV,B3,B2,1.000574,12.405,10.337,False,False
+Light load + PV,B4,B3,1.003789,18.746,18.746,False,False
+Light load + PV,B5,B2,0.999756,6.151,6.151,False,False
+Light load + PV,B6,B5,1.001256,10.828,12.031,False,False

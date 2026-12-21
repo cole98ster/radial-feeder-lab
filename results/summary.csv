@@ -1,0 +1,5 @@
+scenario,min_voltage_pu,min_bus,max_voltage_pu,max_loading_pct,source_kw,loss_kw,iterations
+Base load,0.96132,B4,1.0,54.21,2252.5,62.5,7
+Peak load,0.93671,B4,1.0,88.62,3670.96,166.96,8
+Peak + PV,0.95745,B4,1.0,63.99,2638.41,84.41,7
+Light load + PV,0.99944,B1,1.00379,18.75,-70.39,3.61,5
