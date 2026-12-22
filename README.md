@@ -35,6 +35,18 @@ graph LR
 - Adding unity-power-factor PV at B4 and B6 reduces peak feeder losses by approximately 49.4% and raises the minimum voltage above 0.95 p.u.
 - During light demand, generation exceeds net consumption and approximately 70 kW flows back through the source.
 
+These scenarios assume full PV output at the same moment as peak demand. The 24-hour study below tests that assumption.
+
+## Hosting capacity and daily operation
+
+![PV hosting capacity by bus and lowest voltage through the day](results/hosting_study.png)
+
+`hosting.py` answers two further questions with the same solver.
+
+**How much PV can each bus accept?** At 40% load, bisection finds the largest PV unit at one bus that keeps every voltage at or below 1.05 p.u. and every line within its ampacity. Every bus on this feeder reaches a conductor limit before the voltage limit. Capacity falls from 5.71 MW at B1 to 2.13 MW at B6.
+
+**Does PV fix the evening undervoltage?** Mostly not. With a synthetic load profile peaking at 18:00, 950 kW of PV cuts daily losses by 22% (1,625 to 1,273 kWh), but the feeder still spends four hours below 0.95 p.u. because PV output is low by then. Storage, voltage regulation or reactive support would be needed for that period.
+
 ## Method
 
 The model uses a backward/forward sweep with constant-power loads. All powers are balanced three-phase totals on a 1 MVA base and voltages use a 12.47 kV line-to-line base.
@@ -53,6 +65,7 @@ For each scenario, the CSV results include per-bus voltage, branch current, perc
 git clone https://github.com/cole98ster/radial-feeder-lab.git
 cd radial-feeder-lab
 python study.py
+python hosting.py
 python -m unittest discover -s tests -v
 ```
 
@@ -61,22 +74,30 @@ The solver and CSV results require only Python's standard library. To regenerate
 ```bash
 python -m pip install -r requirements.txt
 python study.py --plot
+python hosting.py --plot
 ```
 
 The checked-in example includes the four default scenarios. Modify `examples/feeder.csv` to change line impedances and loads, or edit the scenario definitions in `study.py` to compare generation and demand dispatches. Custom input branches must be listed parent-first. The default scenarios expect B4 and B6 as PV buses.
 
 ## Verification
 
-Seven automated tests cover no-load behavior, real/reactive power balance, current conservation, a closed-form two-bus resistive solution, PV voltage support and export, topology checks, and nonconvergence. The example CI workflow in `examples/ci-checks.yml` can be moved to `.github/workflows/checks.yml` to run the tests and the example study on pushes and pull requests.
+`validate.py` rebuilds the feeder in [pandapower](https://www.pandapower.org/) and compares this sweep solver with its Newton-Raphson AC power flow. Across the four scenarios the largest voltage difference is below 1e-11 p.u. and losses agree to four decimal places in kW ([results](results/validation.csv)). This confirms the numerical solution of the same model; it does not validate the synthetic inputs.
+
+```bash
+python -m pip install -r requirements-validation.txt
+python validate.py
+```
+
+Twelve automated tests cover no-load behavior, real/reactive power balance, current conservation, a closed-form two-bus resistive solution, PV voltage support and export, topology checks, nonconvergence, closed-form overvoltage and thermal hosting limits, and daily energy balance. The example CI workflow in `examples/ci-checks.yml` can be moved to `.github/workflows/checks.yml` to run the tests and the example study on pushes and pull requests.
 
 ## Assumptions and scope
 
-This is an educational, AI-assisted portfolio simulation using synthetic inputs. It represents a balanced radial steady-state circuit with constant-power loads and unity-power-factor generation. Voltage regulation, shunt capacitance, transformer models, time series, protection coordination, unbalanced phases, and validated utility data are outside the present model.
+This is an educational, AI-assisted portfolio simulation using synthetic inputs. It represents a balanced radial steady-state circuit with constant-power loads and unity-power-factor generation. Voltage regulation, shunt capacitance, transformer models, storage, protection coordination, unbalanced phases, and validated utility data are outside the present model.
 
 Study thresholds are illustrative engineering assumptions. The model is intended for learning, reproducible analysis and discussion.
 
 ## Next steps
 
-- Compare results against an established distribution-system solver using the same topology and inputs.
-- Add hourly demand/PV profiles and a hosting-capacity sweep.
+- Add battery storage and size it for the evening undervoltage period.
+- Study hosting capacity with PV at several buses at once.
 - Introduce tap-changing regulation and reactive-power control.
