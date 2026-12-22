@@ -1,0 +1,5 @@
+scenario,max_voltage_diff_pu,max_loading_diff_pct,loss_kw,pandapower_loss_kw
+Base load,1.1e-12,3.6e-09,62.5047,62.5047
+Peak load,6.6e-12,4.9e-10,166.9612,166.9612
+Peak + PV,6.8e-12,1.5e-08,84.4094,84.4094
+Light load + PV,1.5e-12,2.8e-11,3.6143,3.6143
